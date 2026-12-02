@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local agent settings
+.claude/settings.local.json
+
+# Scratch output from dry runs and tests
+tests/output/
+
+# Personal profile: committed while the repo is private.
+# Uncomment before publishing.
+# profile.md
+
+# Local design notes, kept out of the repo
+game-dev-workflow-concept.md
