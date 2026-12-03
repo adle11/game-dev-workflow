@@ -20,3 +20,6 @@ tests/output/
 
 # Local design notes, kept out of the repo
 game-dev-workflow-concept.md
+
+# Personal terms for tests/check-portability (one per line)
+tests/personal-terms.txt

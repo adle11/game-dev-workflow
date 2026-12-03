@@ -35,7 +35,41 @@ game-dev-workflow/
 
 ## Install
 
-Not available yet: the install scripts are still being built.
+1. Clone this repository somewhere stable; it stays the source of the installed skill.
+2. Run the install script:
+
+   ```powershell
+   ./install.ps1                    # Windows (PowerShell)
+   ```
+   ```bash
+   ./install.sh                     # macOS, Linux, Git Bash
+   ```
+
+   It asks which agents to install for, links the skill into each agent's skills
+   directory (so `git pull` updates it everywhere), sets `GAME_DEV_WORKFLOW_HOME`, and
+   creates `profile.md` from a template. Options: `--agents` / `-Agents`,
+   `--with-extras` / `-WithExtras` (optional commands), `--dry-run` / `-DryRun`.
+3. Open a new terminal, review `profile.md`, and you are ready.
+
+If links cannot be created, the script copies the skill instead and says so; re-run it
+after each update in that case.
+
+On Windows, PowerShell may refuse to run scripts ("running scripts is disabled on this
+system"). Either allow local scripts for your user once:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+or use `install.sh` from Git Bash instead.
+
+## Checks
+
+`tests/check-portability.sh` (or `.ps1`) verifies that the skill names no agent
+products, tools, absolute paths or personal details, and that `SKILL.md` follows the
+Agent Skills basics. Run it after every change to the skill. Add your own terms to
+check (name, user names, project names) to `tests/personal-terms.txt`, which is not
+committed.
 
 ## Use
 

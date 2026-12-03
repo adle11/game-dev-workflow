@@ -9,9 +9,23 @@ One folder per agent, `adapters/<agent>/`, containing:
 | File | Required | Content |
 |---|---|---|
 | `README.md` | yes | Whether the agent supports Agent Skills, where it looks for them, a link to the agent's docs, and the date that was checked. |
-| `adapter.json` | yes | Machine-readable settings for the install script: the agent's display name, its skills directory per OS, and its per-game pointer file (if any). |
-| Pointer file template | if needed | Only for agents that do not read `AGENTS.md` natively. Example: `CLAUDE.md` containing `@AGENTS.md`. |
-| Extras | no | Slash commands, hooks, or other conveniences. The workflow must never depend on them: everything must also work by asking in plain language. |
+| `adapter.conf` | yes | Settings read by the install scripts and by the skill (format below). |
+| Extras | no | Commands or other conveniences, listed as `EXTRA` in `adapter.conf`. The workflow must never depend on them: everything must also work by asking in plain language. |
+
+### `adapter.conf`
+
+Plain `KEY=VALUE` lines (so both install scripts can read it without extra tools);
+`#` starts a comment; paths may start with `~`.
+
+| Key | Required | Meaning |
+|---|---|---|
+| `NAME` | yes | Display name. |
+| `DOCS` | yes | Link to the agent's documentation on skills. |
+| `CHECKED` | yes | Date the paths were checked against the docs, or `unverified`. |
+| `SKILLS_DIR` | if the agent supports skills | Directory for personal skills. Per-OS overrides: `SKILLS_DIR_WINDOWS`, `SKILLS_DIR_MACOS`, `SKILLS_DIR_LINUX`. |
+| `POINTER_FILE` | if the agent does not read `AGENTS.md` | File name created in each new game, e.g. a file the agent loads at startup. |
+| `POINTER_CONTENT` | with `POINTER_FILE` | Its single-line content, typically an import or reference to `AGENTS.md`. |
+| `EXTRA` | no, may repeat | `<file in the adapter folder> -> <target path>`, installed with `-WithExtras` / `--with-extras`. |
 
 An agent **without** Agent Skills support needs only the pointer file (or nothing, if it reads `AGENTS.md`). Each game's `AGENTS.md` tells the agent to read `SKILL.md` directly through `GAME_DEV_WORKFLOW_HOME`.
 
@@ -26,4 +40,4 @@ An agent **without** Agent Skills support needs only the pointer file (or nothin
 
 | Agent | Folder |
 |---|---|
-| Claude Code | `claude-code/` (to be built) |
+| Claude Code | `claude-code/` |
