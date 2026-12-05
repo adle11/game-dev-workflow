@@ -11,7 +11,10 @@ documents that are not listed here unless the user asks.
    framework repository or inside another game.
 2. Check that version control is available, and whether large-file handling (e.g. Git
    LFS) is installed. If it is not, tell the user and how to install it; continue
-   without it only if they agree, and record that in the first devlog entry.
+   without it only if they agree, and record that in the first devlog entry. If it is
+   installed but not set up for this user (for Git LFS: `git config --get
+   filter.lfs.clean` prints nothing), run its one-time setup (`git lfs install`) after
+   telling the user; otherwise `.gitattributes` has no effect.
 
 ## 2. Created at the start of Phase 0
 

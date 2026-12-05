@@ -34,11 +34,13 @@
 
 ## Timebox per phase
 
+<!-- Tier S (light track): replace rows 2, 3 and 4 with one row "Build (2-4)". -->
+
 | Phase | Estimate |
 |---|---|
 | 0 Concept | |
 | 1 Prototype | |
-| 2 Foundation <!-- tier S: Build (2-4) --> | |
+| 2 Foundation | |
 | 3 Vertical slice | |
 | 4 Production | |
 | 5 Polish and release | |
